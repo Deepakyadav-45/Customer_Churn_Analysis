@@ -1,0 +1,3 @@
+customer_status,customers,avg_tenure_months,avg_monthly_charges,avg_satisfaction,avg_support_tickets,avg_usage_change_pct
+Retained,4235,37.46,76.97,3.64,0.97,3.22
+Churned,765,32.58,77.37,3.46,1.15,8.36

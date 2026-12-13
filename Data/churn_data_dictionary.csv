@@ -1,0 +1,21 @@
+column,type,definition,model_role
+customer_id,Text,Unique synthetic customer key. Keep for identification; do not train on it.,ID
+snapshot_date,Date YYYY-MM-DD,Date when customer features are measured.,Reference date
+signup_date,Date YYYY-MM-DD,Synthetic account start date.,Feature candidate; overlaps with tenure
+tenure_months,Integer,Months as a customer at the snapshot date.,Feature
+contract_type,Category,"Month-to-month, One-year, or Two-year agreement.",Feature
+internet_service,Category,"Fiber optic, DSL, or No internet.",Feature
+payment_method,Category,Synthetic customer payment method.,Feature
+auto_pay,Binary 0/1,Whether automatic payment is enabled.,Feature
+paperless_billing,Binary 0/1,Whether paperless billing is enabled.,Feature
+monthly_charges,Decimal,Monthly service charge in synthetic currency units.,Feature
+total_charges,Decimal,Approximate charges accumulated by snapshot date.,Feature
+add_on_count,Integer,Number of optional service add-ons.,Feature
+support_tickets_90d,Integer,Support tickets in the 90 days before snapshot.,Feature
+late_payments_90d,Integer,Late payments in the 90 days before snapshot.,Feature
+avg_monthly_usage_gb,Decimal,Recent average monthly data usage in GB.,Feature
+usage_change_pct,Decimal percent,Recent usage change versus earlier usage; negative means usage fell.,Feature
+login_days_30d,Integer,Days with a login in the last 30 days.,Feature
+satisfaction_score,Integer 1-5,Synthetic satisfaction score; 1 is low and 5 is high.,Feature
+region,Category,Synthetic service region.,Feature
+churn,Binary 0/1,Synthetic target: 1 cancelled in the 30 days after snapshot; 0 retained.,Target
